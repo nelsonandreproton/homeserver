@@ -77,7 +77,7 @@ docker compose up -d --force-recreate hetzner-monitor \
 
 echo "[3/4] Waiting for containers to become healthy..."
 all_ok=true
-for svc in cncsearch cncsearch_caddy garminbot hetzner-monitor liturgia-bot housetracker; do
+for svc in cncsearch_caddy garminbot hetzner-monitor liturgia-bot housetracker; do
   _wait_healthy "$svc" || all_ok=false
 done
 

@@ -1,7 +1,13 @@
 services:
 
   # ── CNCSearch web UI ────────────────────────────────────────────────────────
+  # DISABLED 2026-12-03: turned off on request. Data volume kept (garminbot's
+  # /canticos still reads it). To re-enable: remove the `profiles:` line below,
+  # restore caddy's depends_on and the Caddyfile catch-all, add cncsearch back
+  # to deploy.sh's health loop, drop it from HetznerCheck's ignore_containers,
+  # push, run deploy.sh.
   cncsearch:
+    profiles: ["disabled"]
     build:
       context: ../CNCSearch
       dockerfile: Dockerfile
@@ -30,8 +36,6 @@ services:
       - /home/garminbot/SpotifyTranscript:/srv/aibrief:ro  # SpotifyTranscript mindmap.html → /aibrief/
       - caddy_data:/data
       - caddy_config:/config
-    depends_on:
-      - cncsearch
 
   # ── GarminBot ────────────────────────────────────────────────────────────────
   # Unprivileged: default bridge network, no host PID/network, no docker.sock, no
