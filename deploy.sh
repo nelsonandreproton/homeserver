@@ -68,6 +68,13 @@ echo "  Recreating Caddy to pick up Caddyfile changes..."
 docker compose up -d --force-recreate caddy \
   || echo "  ⚠️  Caddy recreate failed — check Caddyfile syntax"
 
+# Same single-file bind-mount problem for HetznerCheck's config.yml, which the
+# monitor also reads only at startup — without this, ignore_containers changes
+# don't take effect until the next manual restart.
+echo "  Recreating hetzner-monitor to pick up config.yml changes..."
+docker compose up -d --force-recreate hetzner-monitor \
+  || echo "  ⚠️  hetzner-monitor recreate failed — check config.yml"
+
 echo "[3/4] Waiting for containers to become healthy..."
 all_ok=true
 for svc in cncsearch cncsearch_caddy garminbot hetzner-monitor liturgia-bot housetracker; do
