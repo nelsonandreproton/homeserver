@@ -71,7 +71,11 @@ services:
       - "127.0.0.1:8765:8765"
 
   # ── JMJ2027 Bot ──────────────────────────────────────────────────────────────
+  # DISABLED 2026-12-03: turned off on request. Data volume kept. To re-enable:
+  # remove the `profiles:` line below, add jmj2027 back to deploy.sh's health
+  # loop, drop it from HetznerCheck's ignore_containers, push, run deploy.sh.
   jmj2027:
+    profiles: ["disabled"]
     build:
       context: ../JMJ2027
       dockerfile: Dockerfile
