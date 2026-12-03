@@ -105,7 +105,11 @@ services:
       - heartbeats_data:/app/heartbeats             # shared liveness DB (read/write)
 
   # ── PTSquawk — Portuguese airspace emergency monitor ─────────────────────────
+  # DISABLED 2026-12-03: turned off on request. Data volume kept. To re-enable:
+  # remove the `profiles:` line below, add ptsquawk back to deploy.sh's health
+  # loop, drop it from HetznerCheck's ignore_containers, push, run deploy.sh.
   ptsquawk:
+    profiles: ["disabled"]
     build:
       context: ../PTSquawk/bot
       dockerfile: Dockerfile
@@ -260,7 +264,11 @@ services:
   # ── Nelfoot — online Elifoot clone (FastAPI + SQLite) ────────────────────────
   # Caddy proxies nelfoot.${CADDY_HOST}. Host-header check must allow the public
   # subdomain; localhost stays allowed for the container healthcheck.
+  # DISABLED 2026-12-03: turned off on request. Data volume kept. To re-enable:
+  # remove the `profiles:` line below, add nelfoot back to deploy.sh's health
+  # loop, drop it from HetznerCheck's ignore_containers, push, run deploy.sh.
   nelfoot:
+    profiles: ["disabled"]
     build:
       context: ../nelfoot
       dockerfile: Dockerfile
