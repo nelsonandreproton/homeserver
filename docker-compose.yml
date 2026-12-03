@@ -238,7 +238,11 @@ services:
   # Separate bridge-network container (NOT host mode) so Caddy reaches it by name.
   # Same image as garminbot; runs the Streamable HTTP MCP server instead of the bot.
   # DB mounted read-only; bearer-token auth (GARMIN_MCP_TOKEN supplied via env_file).
+  # DISABLED 2026-12-03: turned off on request. To re-enable: remove the
+  # `profiles:` line below, uncomment the garmin-mcp site in CNCSearch's
+  # Caddyfile, drop it from HetznerCheck's ignore_containers, push, run deploy.sh.
   garminbot-mcp:
+    profiles: ["disabled"]
     build:
       context: ../GarminBot
       dockerfile: Dockerfile
